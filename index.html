@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menù Digitale</title>
+  <meta name="description" content="Menù digitale responsive" />
+  <style>
+    :root{
+      --bg:#0f1115;
+      --card:#151925;
+      --muted:#aeb6c5;
+      --text:#f2f5ff;
+      --accent:#7c5cff;
+      --accent2:#2dd4bf;
+      --border:rgba(255,255,255,.08);
+      --shadow:0 18px 50px rgba(0,0,0,.45);
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+      background:
+        radial-gradient(1100px 600px at 15% 0%, rgba(124,92,255,.30), transparent 60%),
+        radial-gradient(900px 500px at 95% 15%, rgba(45,212,191,.22), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.35;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:18px 14px 36px}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(15,17,21,.72);
+      border-bottom:1px solid var(--border);
+    }
+    .topbar{
+      max-width:var(--max); margin:0 auto;
+      padding:14px 14px;
+      display:flex; gap:12px; align-items:center; justify-content:space-between;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center; min-width:0;
+    }
+    .logo{
+      width:42px; height:42px; border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 30px rgba(124,92,255,.25);
+      flex:0 0 auto;
+    }
+    .brand h1{
+      font-size:16px; margin:0; letter-spacing:.2px;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .brand p{margin:2px 0 0; font-size:12px; color:var(--muted)}
+    .actions{
+      display:flex; gap:10px; align-items:center;
+    }
+    .btn{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:600;
+      display:inline-flex; align-items:center; gap:8px;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+      text-decoration:none;
+    }
+    .btn:hover{background: rgba(255,255,255,.10)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(45,212,191,.85));
+      border-color: transparent;
+    }
+    .btn.primary:hover{filter:saturate(1.05) brightness(1.03)}
+    .hero{
+      padding:22px 0 8px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    .panel{
+      background: rgba(21,25,37,.65);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero-left{
+      padding:18px 18px 16px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px; color:var(--muted);
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--border);
+      padding:6px 10px;
+      border-radius:999px;
+      width:fit-content;
+    }
+    .kdot{
+      width:8px; height:8px; border-radius:99px;
+      background: var(--accent2);
+      box-shadow: 0 0 0 6px rgba(45,212,191,.12);
+    }
+    .title{
+      margin:0;
+      font-size:26px;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .hero-right{
+      padding:14px;
+      display:flex; flex-direction:column; gap:10px;
+      justify-content:space-between;
+    }
+    .info{
+      display:grid; gap:10px;
+    }
+    .chip{
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--border);
+      border-radius: 16px;
+      padding:10px 12px;
+      display:flex; justify-content:space-between; gap:10px;
+      font-size:13px;
+    }
+    .chip span{color:var(--muted)}
+    .nav{
+      position:sticky;
+      top:72px;
+      z-index:40;
+      margin:12px 0 0;
+      padding:10px 0 2px;
+    }
+    .tabs{
+      display:flex;
+      gap:10px;
+      overflow:auto;
+      padding-bottom:8px;
+      scroll-snap-type:x mandatory;
+    }
+    .tab{
+      scroll-snap-align:start;
+      white-space:nowrap;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      font-weight:700;
+      font-size:13px;
+      cursor:pointer;
+      transition: background .2s ease, transform .08s ease;
+    }
+    .tab:hover{background: rgba(255,255,255,.10)}
+    .tab:active{transform: translateY(1px)}
+    .tab.active{
+      background: rgba(124,92,255,.22);
+      border-color: rgba(124,92,255,.45);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    .section{
+      grid-column: span 12;
+      padding:16px;
+    }
+    .section h2{
+      margin:0 0 10px;
+      font-size:18px;
+      letter-spacing:.2px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .section h2 small{
+      font-weight:600;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .items{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+    }
+    .item{
+      grid-column: span 6;
+      padding:14px;
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      border-radius: 18px;
+      transition: transform .10s ease, background .2s ease;
+    }
+    .item:hover{background: rgba(255,255,255,.06)}
+    .row{
+      display:flex; justify-content:space-between; gap:10px; align-items:flex-start;
+    }
+    .name{
+      margin:0;
+      font-weight:800;
+      font-size:14px;
+      letter-spacing:.2px;
+    }
+    .price{
+      font-weight:900;
+      font-size:14px;
+      white-space:nowrap;
+      color: #ffffff;
+    }
+    .desc{
+      margin:8px 0 0;
+      font-size:12.5px;
+      color:var(--muted);
+    }
+    .tags{
+      margin-top:10px;
+      display:flex; flex-wrap:wrap; gap:8px;
+    }
+    .tag{
+      font-size:11px;
+      padding:6px 8px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: #d9def0;
+    }
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+      padding:18px 0 0;
+    }
+
+    /* ✅ Responsive */
+    @media (max-width: 920px){
+      .hero{grid-template-columns: 1fr; }
+      .nav{top:64px}
+      .item{grid-column: span 12;}
+    }
+    @media (max-width: 420px){
+      .title{font-size:22px}
+      .btn{padding:10px 10px}
+      .topbar{padding:12px 12px}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div style="min-width:0">
+          <h1>La Maison • Menù Digitale</h1>
+          <p>Scansiona il QR e ordina con calma</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#contatti" title="Vai ai contatti">📍 Info</a>
+        <button class="btn primary" id="btnPrint" type="button" title="Stampa / PDF">🖨️ Stampa</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="panel hero-left">
+        <div class="kicker"><span class="kdot"></span>Oggi consigliato</div>
+        <h2 class="title">Tagliere misto + calice</h2>
+        <p class="subtitle">Perfetto per iniziare: selezione di salumi e formaggi, pane caldo e una salsa della casa.</p>
+      </div>
+
+      <div class="panel hero-right" id="contatti">
+        <div class="info">
+          <div class="chip"><strong>⏰ Orari</strong><span>12:00–15:00 / 19:00–23:00</span></div>
+          <div class="chip"><strong>📞 Prenotazioni</strong><span>+39 000 000 000</span></div>
+          <div class="chip"><strong>📍 Indirizzo</strong><span>Via Esempio 1, Pozzo d’Adda</span></div>
+        </div>
+        <a class="btn" href="https://maps.google.com" target="_blank" rel="noreferrer">🗺️ Apri Maps</a>
+      </div>
+    </section>
+
+    <nav class="nav" aria-label="Categorie">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-target="antipasti">Antipasti</button>
+        <button class="tab" data-target="primi">Primi</button>
+        <button class="tab" data-target="secondi">Secondi</button>
+        <button class="tab" data-target="dolci">Dolci</button>
+        <button class="tab" data-target="bevande">Bevande</button>
+      </div>
+    </nav>
+
+    <section class="grid">
+      <!-- ANTIPASTI -->
+      <div class="panel section" id="antipasti">
+        <h2>Antipasti <small>4 proposte</small></h2>
+        <div class="items">
+          <article class="item">
+            <div class="row">
+              <p class="name">Bruschette assortite</p>
+              <div class="price">€ 7</div>
+            </div>
+            <p class="desc">Pomodoro e basilico, stracciatella, funghi trifolati.</p>
+            <div class="tags"><span class="tag">Vegetariano</span></div>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Tagliere della casa</p>
+              <div class="price">€ 14</div>
+            </div>
+            <p class="desc">Salumi, formaggi, miele, confettura e pane caldo.</p>
+            <div class="tags"><span class="tag">Da condividere</span></div>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Frittino croccante</p>
+              <div class="price">€ 9</div>
+            </div>
+            <p class="desc">Verdure in pastella, patate speziate, salsa yogurt.</p>
+            <div class="tags"><span class="tag">Vegetariano</span><span class="tag">Croccante</span></div>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Carpaccio di manzo</p>
+              <div class="price">€ 13</div>
+            </div>
+            <p class="desc">Rucola, grana, limone e olio EVO.</p>
+            <div class="tags"><span class="tag">Senza glutine*</span></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- PRIMI -->
+      <div class="panel section" id="primi">
+        <h2>Primi <small>4 proposte</small></h2>
+        <div class="items">
+          <article class="item">
+            <div class="row">
+              <p class="name">Spaghetti cacio e pepe</p>
+              <div class="price">€ 12</div>
+            </div>
+            <p class="desc">Pecorino romano e pepe nero macinato al momento.</p>
+            <div class="tags"><span class="tag">Classico</span></div>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Risotto ai funghi</p>
+              <div class="price">€ 13</div>
+            </div>
+            <p class="desc">Cremoso, con profumo di porcini.</p>
+            <div class="tags"><span class="tag">Vegetariano</span></div>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Pasta al ragù</p>
+              <div class="price">€ 12</div>
+            </div>
+            <p class="desc">Ragù della casa, cottura lenta.</p>
+            <div class="tags"><span class="tag">Fatto in casa</span></div>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Gnocchi al pomodoro</p>
+              <div class="price">€ 11</div>
+            </div>
+            <p class="desc">Salsa semplice, basilico fresco, grana.</p>
+            <div class="tags"><span class="tag">Kids friendly</span></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- SECONDI -->
+      <div class="panel section" id="secondi">
+        <h2>Secondi <small>4 proposte</small></h2>
+        <div class="items">
+          <article class="item">
+            <div class="row">
+              <p class="name">Tagliata di manzo</p>
+              <div class="price">€ 22</div>
+            </div>
+            <p class="desc">Rucola, grana, riduzione balsamica.</p>
+            <div class="tags"><span class="tag">Senza glutine*</span></div>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Pollo croccante</p>
+              <div class="price">€ 15</div>
+            </div>
+            <p class="desc">Panatura leggera, patate al forno, salsa BBQ.</p>
+            <div class="tags"><span class="tag">Croccante</span></div>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Burger vegetariano</p>
+              <div class="price">€ 14</div>
+            </div>
+            <p class="desc">Verdure e legumi, salsa yogurt, insalata fresca.</p>
+            <div class="tags"><span class="tag">Vegetariano</span></div>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Salmone alla piastra</p>
+              <div class="price">€ 18</div>
+            </div>
+            <p class="desc">Con contorno di stagione.</p>
+            <div class="tags"><span class="tag">Senza glutine*</span></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- DOLCI -->
+      <div class="panel section" id="dolci">
+        <h2>Dolci <small>3 proposte</small></h2>
+        <div class="items">
+          <article class="item">
+            <div class="row">
+              <p class="name">Tiramisù</p>
+              <div class="price">€ 6</div>
+            </div>
+            <p class="desc">Classico, con cacao amaro.</p>
+            <div class="tags"><span class="tag">Fatto in casa</span></div>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Cheesecake</p>
+              <div class="price">€ 6</div>
+            </div>
+            <p class="desc">Frutti rossi o caramello salato.</p>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Sorbetto al limone</p>
+              <div class="price">€ 5</div>
+            </div>
+            <p class="desc">Fresco e leggero.</p>
+            <div class="tags"><span class="tag">Senza lattosio*</span></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- BEVANDE -->
+      <div class="panel section" id="bevande">
+        <h2>Bevande <small>5 proposte</small></h2>
+        <div class="items">
+          <article class="item">
+            <div class="row">
+              <p class="name">Acqua (0,5L)</p>
+              <div class="price">€ 2</div>
+            </div>
+            <p class="desc">Naturale o frizzante.</p>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Bibite</p>
+              <div class="price">€ 3</div>
+            </div>
+            <p class="desc">Cola, aranciata, tè freddo.</p>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Birra (0,33)</p>
+              <div class="price">€ 4</div>
+            </div>
+            <p class="desc">Bionda / Rossa (chiedi disponibilità).</p>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Calice di vino</p>
+              <div class="price">€ 5</div>
+            </div>
+            <p class="desc">Bianco / Rosso.</p>
+          </article>
+
+          <article class="item">
+            <div class="row">
+              <p class="name">Caffè</p>
+              <div class="price">€ 1,5</div>
+            </div>
+            <p class="desc">Espresso.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>* Per allergeni e opzioni senza glutine/lattosio chiedi al personale (possibile contaminazione).</p>
+      <p>© Menù Digitale — pronto per QR Code</p>
+    </footer>
+  </main>
+
+  <script>
+    // Tab: scroll alla sezione
+    const tabs = document.querySelectorAll(".tab");
+    tabs.forEach(t => {
+      t.addEventListener("click", () => {
+        tabs.forEach(x => x.classList.remove("active"));
+        t.classList.add("active");
+        const id = t.dataset.target;
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // Stampa / salva PDF
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+    // Evidenzia tab mentre scrolli
+    const sections = ["antipasti","primi","secondi","dolci","bevande"].map(id => document.getElementById(id));
+    const obs = new IntersectionObserver((entries) => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+      if(!visible) return;
+      const id = visible.target.id;
+      tabs.forEach(x => x.classList.toggle("active", x.dataset.target === id));
+    }, { root: null, threshold: [0.25, 0.45, 0.65] });
+    sections.forEach(s => s && obs.observe(s));
+  </script>
+</body>
+</html>
